@@ -6,6 +6,7 @@
   - [Installation](#installation)
     - [Installation (standard)](#installation-standard)
     - [Installation (GitHub Enterprise Server)](#installation-github-enterprise-server)
+    - [Unreleased alpha builds](#unreleased-alpha-builds)
   - [Configuration](#configuration)
     - [Configuration options](#configuration-options)
     - [Configuration methods](#configuration-methods)
@@ -49,6 +50,7 @@ When the action runs, you can see the results on:
 
 - [Installation (standard)](#installation)
 - [Installation (GitHub Enterprise Server)](#installation-github-enterprise-server)
+- [Unreleased alpha builds](#unreleased-alpha-builds)
 
 #### Installation (standard)
 
@@ -101,6 +103,10 @@ You can install the action on repositories on GitHub Enterprise Server.
    ```
 
 4. In the workflow file, replace the `runs-on` value with the label of any of your runners. (The default value is `self-hosted`.)
+
+#### Unreleased alpha builds
+
+The `alpha` branch contains a build of every change on `main`, with the built `dist/` added automatically. To try unreleased changes, use `uses: actions/dependency-review-action@<commit-sha-from-alpha>` (or `@alpha`). Alpha builds are unstable pre-releases; prefer a version tag for production.
 
 ## Configuration
 
