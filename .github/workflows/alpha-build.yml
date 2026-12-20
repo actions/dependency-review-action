@@ -1,0 +1,58 @@
+name: Alpha build
+
+# Publishes a pre-built dist/ for every commit on main to the append-only
+# `alpha` branch, so unreleased changes can be pinned by SHA without anyone
+# committing dist/ to main. See CONTRIBUTING.md ("The alpha branch").
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+      - name: Build dist
+        run: |
+          rm -rf dist
+          npm run build
+          npm run package
+      - name: Publish to alpha
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -f dist
+          tree=$(git write-tree)
+          parents=(-p "$GITHUB_SHA")
+          if git fetch origin alpha; then
+            if [ "$tree" = "$(git rev-parse 'origin/alpha^{tree}')" ]; then
+              echo "alpha already contains this dist; nothing to publish"
+              exit 0
+            fi
+            parents=(-p origin/alpha "${parents[@]}")
+          fi
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m "Build dist for $GITHUB_SHA")
+          git push origin "$commit:refs/heads/alpha"
+          echo "Published \`$commit\` to alpha (built from \`$GITHUB_SHA\`)" >> "$GITHUB_STEP_SUMMARY"
