@@ -69,8 +69,6 @@ You can install the action on any public repository, or any organization-owned p
      dependency-review:
        runs-on: ubuntu-latest
        steps:
-         - name: 'Checkout Repository'
-           uses: actions/checkout@v6
          - name: 'Dependency Review'
            uses: actions/dependency-review-action@v5
    ```
@@ -94,8 +92,6 @@ You can install the action on repositories on GitHub Enterprise Server.
      dependency-review:
        runs-on: self-hosted
        steps:
-         - name: 'Checkout Repository'
-           uses: actions/checkout@v6
          - name: 'Dependency Review'
            uses: actions/dependency-review-action@v5
    ```
@@ -163,8 +159,6 @@ You can pass configuration options to the dependency review action using your wo
      dependency-review:
        runs-on: ubuntu-latest
        steps:
-         - name: 'Checkout Repository'
-           uses: actions/checkout@v6
          - name: Dependency Review
            uses: actions/dependency-review-action@v5
            with:
@@ -190,6 +184,7 @@ You can use an external configuration file to specify settings for this action. 
      dependency-review:
        runs-on: ubuntu-latest
        steps:
+         # Required to read the local configuration file
          - name: 'Checkout Repository'
            uses: actions/checkout@v6
          - name: Dependency Review
